@@ -9,7 +9,6 @@
     "seed": "node seeder/index.js"
   },
   "dependencies": {
-    "@roamhq/wrtc": "^0.10.0",
     "@whiskeysockets/baileys": "^7.0.0-rc.9",
     "axios": "^1.13.6",
     "bcryptjs": "^3.0.3",
@@ -47,5 +46,8 @@
     "stripe": "^20.4.1",
     "undici": "^7.22.0",
     "uuid": "^13.0.0"
+  },
+  "optionalDependencies": {
+    "@roamhq/wrtc": "^0.10.0"
   }
 }
