@@ -1,6 +1,12 @@
-import pkg from '@roamhq/wrtc';
-const { RTCPeerConnection } = pkg;
-const { RTCAudioSource, RTCAudioSink } = pkg.nonstandard;
+let RTCPeerConnection = null, RTCAudioSource = null, RTCAudioSink = null;
+try {
+  const { default: pkg } = await import('@roamhq/wrtc');
+  RTCPeerConnection = pkg.RTCPeerConnection;
+  RTCAudioSource = pkg.nonstandard?.RTCAudioSource;
+  RTCAudioSink = pkg.nonstandard?.RTCAudioSink;
+} catch (e) {
+  console.warn('[WebRTC] @roamhq/wrtc binary not available - call features disabled');
+}
 import { EventEmitter } from 'events';
 import fs from 'fs';
 import path from 'path';

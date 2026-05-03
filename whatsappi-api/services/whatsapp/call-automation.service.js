@@ -1,5 +1,11 @@
 import { WhatsappCallAgent, WhatsappCallLog, WhatsappCallSetting, Contact, AIModel, WhatsappPhoneNumber } from '../../models/index.js';
-import wrtcPkg from '@roamhq/wrtc';
+let wrtcPkg = null;
+try {
+  const mod = await import('@roamhq/wrtc');
+  wrtcPkg = mod.default;
+} catch (e) {
+  console.warn('[CallAutomation] @roamhq/wrtc binary not available - call features disabled');
+}
 import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
